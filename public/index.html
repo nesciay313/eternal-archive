@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eternal·Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Courier+Prime&family=Fraunces:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0c0e;--panel:#151317;--line:#2a262d;--ink:#f3f1ee;--mute:#9b968f;--red:#e5384a;--gold:#d4a73a;
+--disp:'Bebas Neue','Arial Narrow',Impact,sans-serif;--ser:'Fraunces',Georgia,'Times New Roman',serif;--mono:'Courier Prime','Courier New',monospace;
+box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--ser)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:20px;justify-content:space-between;padding:14px clamp(16px,4vw,56px);background:rgba(13,12,14,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{font-family:var(--disp);font-size:24px;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.logo i{font-style:normal;color:var(--gold)}
+nav{display:flex;gap:22px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;overflow-x:auto;scrollbar-width:none}
+nav a{text-decoration:none;color:var(--mute);white-space:nowrap}
+nav a:hover{color:var(--ink)}
+.cta{background:var(--red);border:0;border-radius:999px;padding:9px 18px;font-weight:600;font-size:14px;white-space:nowrap;font-family:system-ui,sans-serif}
+.cta:hover{filter:brightness(1.1)}
+section{padding:clamp(56px,9vw,120px) clamp(16px,4vw,56px)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--red);text-transform:uppercase}
+.gold{color:var(--gold)}
+#hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 60% 45%,#2e1217 0,transparent 60%)}
+h1{margin:10px 0 0;font:400 clamp(120px,24vw,280px)/.82 var(--disp);letter-spacing:.01em}
+h1 span{display:block;color:transparent;-webkit-text-stroke:2px var(--red);font-size:.55em;margin-top:.08em}
+.lede{max-width:min(34ch,100%);font-size:clamp(19px,2vw + 10px,28px);line-height:1.45;font-style:italic;margin:36px 0 18px;text-wrap:balance;overflow-wrap:break-word}
+.wali{font-family:var(--mono);font-size:16px;letter-spacing:.12em;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);margin-top:40px;max-width:420px;border:1px solid var(--line);background:var(--panel)}
+.stats div{padding:20px 18px;border-right:1px solid var(--line)}
+.stats div:last-child{border:0}
+.stats b{display:block;font:400 38px/1 var(--disp)}
+.stats small{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+.marquee{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0}
+.marquee div{display:inline-block;animation:slide 38s linear infinite;font:italic 400 clamp(32px,5vw,60px)/1.2 var(--ser)}
+.marquee em{color:var(--red);font-style:normal;margin:0 .6em}
+@keyframes slide{to{transform:translateX(-50%)}}
+h2{margin:6px 0 0;font:400 clamp(48px,8vw,96px)/.95 var(--disp)}
+.sub{max-width:620px;font-style:italic;color:var(--mute);font-size:19px;margin:18px 0 0}
+#bab1{display:grid;gap:28px;max-width:900px}
+.link{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:12px 20px;border-radius:999px;text-decoration:none;font-family:var(--mono);font-size:13px;letter-spacing:.08em;justify-self:start}
+.link:hover{background:var(--gold);color:var(--bg)}
+#jembatan{text-align:center;background:radial-gradient(ellipse at center,#1d1608 0,transparent 70%)}
+#jembatan .big{max-width:1000px;margin:18px auto 0;font:italic 600 clamp(28px,4.4vw,52px)/1.2 var(--ser)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}.chips span{border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:4px 14px;font:13px var(--mono)}
+.reel{margin:48px calc(-1 * clamp(16px,4vw,56px)) 0;background:#050506;border-block:1px solid var(--line);padding:26px 0;position:relative}
+.reel::before,.reel::after{content:"";position:absolute;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,#2a262d 0 12px,transparent 12px 28px)}
+.reel::before{top:8px}.reel::after{bottom:8px}
+.strip{display:flex;gap:26px;overflow-x:auto;padding:14px clamp(16px,4vw,56px);scroll-snap-type:x proximity}
+.frame{flex:0 0 min(280px,72vw);scroll-snap-align:start;background:transparent;border:0;padding:0;text-align:left}
+.pic{aspect-ratio:8/5;position:relative;display:grid;place-items:center;padding:16px;font:italic 400 18px/1.3 var(--ser);color:#fff;overflow:hidden}
+.pic b{position:absolute;top:8px;left:8px;background:#000a;font:400 11px var(--mono);padding:2px 7px}
+.frame span{display:block;margin-top:8px;font-family:var(--mono);font-size:13px;color:#e88a96}
+.frame:hover .pic{outline:2px solid var(--red)}
+.empty{flex:0 0 min(360px,80vw);border:1px dashed var(--line);padding:28px;color:var(--mute);font-style:italic}
+.hint{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--mute);text-transform:uppercase;margin-top:18px}
+#status{font-family:var(--mono);font-size:12px;color:var(--gold);margin-top:10px;min-height:1.4em}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:26px;width:min(520px,92vw)}
+dialog::backdrop{background:#000b}
+dialog h4{margin:0 0 14px;font:400 34px/1 var(--disp)}
+label{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--mute);margin:14px 0 6px}
+input,textarea,select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:11px;font:16px var(--ser)}
+textarea{min-height:120px;resize:vertical}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.ghost{background:none;border:1px solid var(--line);border-radius:999px;padding:9px 18px}
+.msg{font-size:14px;color:var(--gold);margin-top:12px;min-height:1.3em}
+.story{white-space:pre-wrap;font-size:18px}
+footer{padding:32px clamp(16px,4vw,56px);border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--mute)}
+@media (max-width:760px){nav{display:none}}
+@media (prefers-reduced-motion:reduce){.marquee div{animation:none}html{scroll-behavior:auto}}
+.open{margin-top:12px;max-width:880px}
+.open img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+figure{margin:0}
+figcaption{margin-top:8px;font:italic 15px/1.4 var(--ser);color:var(--mute)}
+figcaption button{display:block;margin-top:4px;background:none;border:0;padding:0;font:12px var(--mono);letter-spacing:.1em;color:var(--gold);text-decoration:underline}
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.flt button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:4px 14px;font:13px var(--mono)}
+.flt button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+dialog{max-height:calc(100dvh - 40px);overflow:auto}
+.hdr-r{display:flex;gap:10px;align-items:center}
+.snd{position:relative;flex:none;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid var(--line);background:none;color:var(--gold);font-size:18px;line-height:1}
+.snd.is-muted{color:var(--mute)}
+.snd.is-muted::after{content:"";position:absolute;left:9px;right:9px;top:50%;border-top:2px solid var(--red);transform:rotate(-40deg)}
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:safe center;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));overflow:auto;background:radial-gradient(ellipse at 60% 40%,#2e1217 0,var(--bg) 65%);text-align:center}
+#gate[hidden]{display:none}
+body.gated{overflow:hidden}
+.gbox{max-width:720px}.gbox h2{font-size:clamp(24px,8vw,48px)}.gbox .sub{margin-inline:auto}
+.gate-track{max-width:320px;margin:24px auto 0;padding:10px 14px 14px;border:1px solid #5a4725;border-left:3px solid var(--gold);background:var(--panel);text-align:left}
+.gate-track label{margin-top:0;color:var(--gold);text-transform:uppercase}
+.track-select{font-family:var(--mono);border-radius:4px}
+.grow{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
+.sound-msg{color:var(--gold);font:13px/1.5 var(--mono);margin:12px 0 0}
+.sound-msg:empty{margin:0}
+#vol{padding:0;border:0;background:none;accent-color:var(--gold)}
+.pbar{margin-top:22px}
+.feed{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:24px;max-width:900px}
+@media (min-width:1000px){.feed{grid-template-columns:repeat(6,1fr);max-width:none;gap:4px}}
+.tile{position:relative;aspect-ratio:1;padding:0;border:0;background:var(--panel);overflow:hidden}
+.tile img{display:block;width:100%;height:100%;object-fit:cover}
+.tile i{display:grid;place-items:center;width:100%;height:100%;font:400 clamp(40px,8vw,80px) var(--disp);font-style:normal}
+.tile span{position:absolute;inset:auto 0 0;padding:20px 8px 6px;background:linear-gradient(transparent,#000c);font:12px var(--mono);color:#fff;text-align:left;opacity:0;transition:opacity .2s}
+.tile:hover span,.tile:focus-visible span{opacity:1}
+@media (hover:none){.tile span{opacity:1}}
+footer{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+footer .msg{margin:0;min-height:0;flex-basis:100%}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:40;display:flex;gap:14px;align-items:center;max-width:min(560px,92vw);background:var(--panel);border:1px solid var(--gold);border-radius:999px;padding:10px 12px 10px 20px;font:13px var(--mono);box-shadow:0 10px 30px #000a}
+#toast[hidden]{display:none}
+#toast button{background:var(--gold);color:var(--bg);border:0;border-radius:999px;padding:6px 14px;font:600 12px var(--mono);letter-spacing:.08em}
+.pbar{display:flex;flex-wrap:wrap;gap:10px}
+.open .empty{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.open .link{cursor:pointer}
+.wali-reel{display:inline-block;position:relative;margin-top:18px;background:#050506;border:1px solid var(--line);padding:26px 18px}
+.wali-reel::before,.wali-reel::after{content:"";position:absolute;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,#2a262d 0 12px,transparent 12px 28px)}
+.wali-reel::before{top:8px}.wali-reel::after{bottom:8px}
+.wali-reel figure{width:min(220px,62vw);padding-block:14px}
+.wali-reel .pic{aspect-ratio:1;padding:0;background:#000}
+.wali-reel .pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.wali-reel .pic i{position:absolute;inset:auto 0 0;padding:28px 10px 8px;background:linear-gradient(transparent,#000d);font:italic 600 15px/1.25 var(--ser);color:#fff;text-align:left}
+.wali-reel figcaption{margin-top:8px;font:13px var(--mono);font-style:normal;color:#e88a96}
+</style>
+</head>
+<body class="gated">
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gT"><div class="gbox">
+  <div class="eyebrow">Eternal·Archive</div><h2 id="gT">Step inside, wayfarer of ghosts and memory.</h2>
+  <p class="sub">“not all memories stay… but this one will.”</p>
+  <div class="gate-track"><label for="gateTrack">Pilih musik latar</label><select class="track-select" id="gateTrack"></select></div>
+  <div class="grow"><button class="cta" id="gOn">Masuk dengan suara</button><button class="ghost" id="gOff">Masuk tanpa suara</button></div>
+  <p class="sound-msg" id="gateSoundMsg" role="status"></p>
+</div></div>
+<header>
+  <a class="logo" href="#hero">ETERNAL<i>·</i>ARCHIVE</a>
+  <nav><a href="#bab1">Bab I</a><a href="#jembatan">Jembatan</a><a href="#anggota">Penghuni</a><a href="#bab2">Gulungan</a></nav>
+  <div class="hdr-r"><button class="snd is-muted" id="snd" aria-haspopup="dialog" aria-controls="dlgSound" aria-label="Pengaturan suara (nonaktif)" title="Pengaturan suara">♪</button><button class="cta" id="kirim">Kirim memori</button></div>
+</header>
+
+<section id="hero" tabindex="-1">
+  <div class="eyebrow">Bab II · Kelas 11</div>
+  <h1>XI.A<span>AV3NGERS</span></h1>
+  <p class="lede">Ruangan baru, wajah-wajah baru, dan beberapa yang tetap sama. Bab ini ditulis bersama, oleh mereka yang datang dari berbagai kelas X.</p>
+  <div class="wali">Wali Kelas · Sukadiningrat, S.T., M.Kom.</div>
+  <div class="wali-reel"><figure><div class="pic"><img src="/img/wali-kelas.jpg" alt="Foto wali kelas XI.A, Sukadiningrat, S.T., M.Kom." width="188" height="190"><b>WALI</b><i>Sukadiningrat, S.T., M.Kom.</i></div><figcaption>Wali Kelas · XI.A</figcaption></figure></div>
+  <div class="stats"><div><b>Av3ngers</b><small>nama kita</small></div><div><b id="c1">0</b><small>momen</small></div></div>
+  <div class="eyebrow gold" style="margin-top:56px">Dari sinilah bermula · Bab I</div>
+  <div class="open" id="open"></div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div><span>a new chapter begins</span><em>✶</em><span>XI.A</span><em>✶</em><span>some stayed, some arrived</span><em>✶</em><span>a new chapter begins</span><em>✶</em><span>XI.A</span><em>✶</em><span>some stayed, some arrived</span><em>✶</em></div></div>
+
+<section id="bab1">
+  <div class="eyebrow">01 · Bab I · X-A</div>
+  <h2>Perjalanan awal</h2>
+  <p class="sub">Semuanya bermula di X-A. Arsip kelas 10 tetap hidup di situs lamanya; dari sinilah bab kedua melanjutkan. Foto-foto X-A kini ada di gulungan film di bawah, bersama kenangan kelas X lainnya.</p>
+  <a class="link" href="https://the-xa.me/#anggota" target="_blank" rel="noopener">Buka arsip Bab I</a>
+</section>
+
+<section id="jembatan">
+  <div class="eyebrow gold">02 · Jembatan · paket mapel pilihan</div>
+  <h2>Jembatan</h2>
+  <p class="big">Di kelas 10 kita memilih paket mapel. Menjelang hari pertama kelas 11, hasilnya diumumkan, dan <span class="gold">orang-orang dari berbagai kelas</span> bertemu di satu ruangan.</p>
+  <p class="sub" style="margin:48px auto 0;text-align:center">Anggota XI.A berasal dari</p>
+  <div class="chips"><span>X-A</span><span>X-B</span><span>X-E</span><span>X-F</span><span>X-J</span><span>X-K</span><span>dan lainnya</span></div>
+  <p class="sub" style="margin:20px auto 0;text-align:center;font-size:16px">Tidak ada yang pindah kelas. Pilihan paket mapel di kelas 10 yang membentuk susunan baru ini.</p>
+</section>
+
+<section id="anggota">
+  <div class="eyebrow">03 · Bab II · Penghuni XI.A</div>
+  <h2>Para penghuni</h2>
+  <p class="sub">Satu kartu untuk satu orang. Ketuk sebuah kartu untuk melihat, mengubah, atau menghapus profilnya.</p>
+  <div class="pbar"><button class="cta" id="profilku">Isi profilku</button><button class="ghost" id="tambahProfil" hidden>Tambah profil teman</button></div>
+  <div class="feed" id="feed"></div>
+  <div class="hint" id="feedMsg" role="status"></div>
+</section>
+
+<section id="bab2">
+  <div class="eyebrow">04 · Bab II dan Spin-off · Gulungan film</div>
+  <h2>Gulungan baru</h2>
+  <p class="sub">Gulungan film kedua. Momen XI.A, dan kenangan dari rombel X-A sampai X-K, ditambahkan di sini seiring berjalannya tahun. Siapa pun boleh menambah, mengubah judul, keterangan, dan foto, atau menghapus frame.</p>
+  <div class="flt" id="filter"></div>
+  <div class="reel"><div class="strip" id="strip"></div></div>
+  <div class="hint">Ketuk frame untuk membuka, mengubah, atau menghapus · geser untuk melihat yang lain</div>
+  <div id="status" role="status">Memuat arsip…</div>
+</section>
+
+<footer><span>Eternal·Archive — arsip memori kelas, ditulis bersama.</span><button class="ghost" id="cadang">Unduh cadangan arsip</button><div class="msg" id="bMsg" role="status"></div></footer>
+
+<dialog id="dlgNew">
+  <h4 id="dlgNewT">Kirim memori</h4>
+  <div id="needDb" class="msg" hidden>Arsip belum terjangkau. Periksa koneksimu lalu muat ulang halaman.</div>
+  <div id="formBox">
+    <label for="fJudul" id="fJudulL">Judul momen</label><input id="fJudul" maxlength="80" placeholder="Hari pertama di kelas baru">
+    <label for="fNama">Namamu (opsional)</label><input id="fNama" maxlength="40">
+    <label for="fAsal">Momen ini dari kelas</label><select id="fAsal"><option value="XI.A">XI.A (kelas sekarang)</option><option>X-A</option><option>X-B</option><option>X-C</option><option>X-D</option><option>X-E</option><option>X-F</option><option>X-G</option><option>X-H</option><option>X-I</option><option>X-J</option><option>X-K</option></select>
+    <label for="fCerita" id="fCeritaL">Ceritanya</label><textarea id="fCerita" maxlength="1500" placeholder="Apa yang terjadi, siapa yang ada, apa yang kamu rasakan."></textarea>
+    <label for="fFoto" id="fFotoL">Foto (opsional)</label><input id="fFoto" type="file" accept="image/*">
+    <img id="fPrev" alt="Pratinjau foto" hidden style="max-width:100%;margin-top:10px;border-radius:6px">
+    <button class="ghost" id="fFotoHapus" type="button" hidden style="margin-top:10px">Hapus foto</button>
+  </div>
+  <div class="msg" id="fMsg"></div>
+  <div class="row"><button class="ghost" id="fBatal">Batal</button><button class="cta" id="fKirim">Simpan ke arsip</button></div>
+</dialog>
+
+<dialog id="dlgProf">
+  <h4 id="dlgProfT">Profilku</h4>
+  <div id="pBox">
+    <label for="pNama">Nama</label><input id="pNama" maxlength="40">
+    <label for="pAsal">Berasal dari kelas</label><select id="pAsal"></select>
+    <label for="pKutip">Kutipan singkat</label><input id="pKutip" maxlength="100">
+    <label for="pIg">Instagram (opsional, tanpa @)</label><input id="pIg" maxlength="30">
+    <label for="pFoto">Foto (opsional)</label><input id="pFoto" type="file" accept="image/*">
+    <img id="pPrev" alt="Pratinjau foto" hidden style="max-width:240px;margin-top:10px;border-radius:6px">
+    <button class="ghost" id="pFotoHapus" type="button" hidden style="margin-top:10px">Hapus foto</button>
+  </div>
+  <div class="msg" id="pMsg"></div>
+  <div class="row"><button class="ghost" id="pBatal">Batal</button><button class="cta" id="pSimpan">Simpan profil</button></div>
+</dialog>
+
+<dialog id="dlgShow">
+  <h4 id="sJudul"></h4>
+  <img id="sFoto" alt="" hidden style="width:100%;border-radius:6px;margin-bottom:14px">
+  <p class="story" id="sCerita"></p>
+  <div class="hint" id="sMeta"></div>
+  <div class="msg" id="sMsg"></div>
+  <div class="row"><button class="ghost" id="sHapus" hidden>Hapus</button><button class="ghost" id="sEdit" hidden>Edit</button><button class="ghost" id="sTutup">Tutup</button></div>
+</dialog>
+
+<dialog id="dlgSound" aria-labelledby="soundT">
+  <h4 id="soundT">Musik latar</h4>
+  <label for="pageTrack">Pilih trek</label><select class="track-select" id="pageTrack"></select>
+  <label for="vol">Volume suara</label><input type="range" id="vol" min="0" max="100" value="60">
+  <p class="sound-msg" id="pageSoundMsg" role="status"></p>
+  <div class="row"><button class="ghost" id="soundToggle">Nyalakan suara</button><button class="cta" id="soundClose">Selesai</button></div>
+</dialog>
+<audio id="soundtrack" preload="none" loop hidden></audio>
+<div id="toast" role="status" hidden></div>
+<script src="/app.js" defer></script>
+<script src="/sound.js" defer></script>
+</body>
+</html>
